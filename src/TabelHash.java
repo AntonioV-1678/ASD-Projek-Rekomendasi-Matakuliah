@@ -1,7 +1,4 @@
-/**
- * Hash table buatan sendiri: key berupa String (kode MK), nilai berupa int (nomor MK).
- * Tabrakan ditangani dengan chaining (linked list pada tiap bucket).
- */
+
 public class TabelHash {
 
     private static class Entri {
@@ -29,7 +26,6 @@ public class TabelHash {
         bucket[idx] = baru;
     }
 
-    /** Mengembalikan nilai untuk kunci, atau -1 jika tidak ditemukan. */
     public int ambil(String kunci) {
         Entri e = bucket[hash(kunci)];
         while (e != null) {

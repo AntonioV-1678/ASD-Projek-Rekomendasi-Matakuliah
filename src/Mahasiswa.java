@@ -1,4 +1,4 @@
-/** Data mahasiswa dari berkas mhs_xx.txt. */
+
 public class Mahasiswa {
     public String semesterBerikutnya = "";
     public String[] kodeLulus = new String[100];

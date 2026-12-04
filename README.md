@@ -20,6 +20,6 @@ java -cp out Main data/matakuliah.csv data/prasyarat.csv data/mhs_01.txt
 ```
 
 ## Anggota Kelompok
-- [Nama 1 - NIM]
-- [Nama 2 - NIM]
-- [Nama 3 - NIM]
+- Muhammad Keany Algamelly - 255150707111068
+- M.Revan Firjatullah - 255150707111075
+- Vivaldy O Sitorus - 25515070711108

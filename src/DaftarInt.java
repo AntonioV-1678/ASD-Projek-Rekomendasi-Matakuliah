@@ -1,7 +1,4 @@
-/**
- * Array dinamis buatan sendiri untuk menyimpan bilangan bulat.
- * Jika penuh, kapasitas digandakan.
- */
+
 public class DaftarInt {
     private int[] isi = new int[4];
     private int ukuran = 0;

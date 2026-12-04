@@ -2,14 +2,10 @@ import java.io.BufferedReader;
 import java.io.FileReader;
 import java.io.IOException;
 
-/**
- * Sistem rekomendasi pengambilan mata kuliah.
- * Penggunaan: java Main matakuliah.csv prasyarat.csv mhs_xx.txt
- */
+
 public class Main {
 
-    // MK semester di atas batas ini (CAP, PKL, SKR) tidak punya prasyarat di
-    // prasyarat.csv sehingga tidak direkomendasikan. Ubah ke 8 jika ingin ditampilkan.
+
     private static final int SEMESTER_MAKS = 5;
 
     public static void main(String[] args) {
@@ -32,12 +28,11 @@ public class Main {
         }
     }
 
-    // ---------- Membaca berkas ----------
 
     private static GrafPrasyarat bacaMatakuliah(String path) throws IOException {
         GrafPrasyarat graf = new GrafPrasyarat();
         BufferedReader br = new BufferedReader(new FileReader(path));
-        br.readLine(); // lewati header
+        br.readLine();
         String baris = br.readLine();
         while (baris != null) {
             baris = baris.trim();
@@ -54,7 +49,7 @@ public class Main {
 
     private static void bacaPrasyarat(String path, GrafPrasyarat graf) throws IOException {
         BufferedReader br = new BufferedReader(new FileReader(path));
-        br.readLine(); // lewati header
+        br.readLine();
         String baris = br.readLine();
         while (baris != null) {
             baris = baris.trim();
@@ -91,7 +86,6 @@ public class Main {
         return mhs;
     }
 
-    // ---------- Logika rekomendasi ----------
 
     private static void rekomendasi(GrafPrasyarat graf, Mahasiswa mhs) {
         int n = graf.jumlahMk();
@@ -110,7 +104,7 @@ public class Main {
         for (int i = 0; i < n; i++) {
             Matakuliah mk = graf.mk(i);
             if (lulus[i] || mk.semester > SEMESTER_MAKS || !mk.ditawarkan(mhs.semesterBerikutnya)) {
-                continue; // sudah lulus atau tidak ditawarkan
+                continue;
             }
             if (prasyaratTerpenuhi(graf, i, lulus)) {
                 bisa.tambah(i);

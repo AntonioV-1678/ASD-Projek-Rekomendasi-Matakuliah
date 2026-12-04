@@ -1,8 +1,4 @@
-/**
- * Graf berarah buatan sendiri untuk peta prasyarat (adjacency list).
- * Simpul = mata kuliah. Tiap simpul menyimpan daftar prasyaratnya.
- * TabelHash dipakai untuk mengubah kode MK menjadi nomor simpul.
- */
+
 public class GrafPrasyarat {
     private Matakuliah[] daftarMk = new Matakuliah[100];
     private DaftarInt[] prasyarat = new DaftarInt[100];
@@ -20,7 +16,7 @@ public class GrafPrasyarat {
         jumlah++;
     }
 
-    /** Nomor simpul dari kode MK, atau -1 jika tidak dikenal. */
+
     public int indeksDari(String kode) {
         return indeksKode.ambil(kode);
     }
@@ -29,7 +25,7 @@ public class GrafPrasyarat {
         return daftarMk[i];
     }
 
-    /** Menambah sisi dari prasyarat ke MK. Mengembalikan false jika kode tidak dikenal. */
+
     public boolean tambahPrasyarat(String kodePrasyarat, String kodeMk) {
         int dari = indeksDari(kodePrasyarat);
         int ke = indeksDari(kodeMk);
@@ -48,10 +44,7 @@ public class GrafPrasyarat {
         return prasyarat[i].ambil(k);
     }
 
-    /**
-     * Mencari semua prasyarat (langsung dan tidak langsung) MK ke-i yang belum lulus
-     * dengan DFS, lalu mengurutkannya berdasarkan semester.
-     */
+
     public DaftarInt prasyaratBelumLulus(int i, boolean[] lulus) {
         boolean[] dikunjungi = new boolean[jumlah];
         DaftarInt hasil = new DaftarInt();
@@ -72,7 +65,7 @@ public class GrafPrasyarat {
         }
     }
 
-    /** Insertion sort: semester kecil lebih dulu, jika sama urut menurut nomor simpul. */
+
     private void urutkan(DaftarInt d) {
         for (int a = 1; a < d.ukuran(); a++) {
             int kunci = d.ambil(a);
